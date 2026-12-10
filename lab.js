@@ -137,11 +137,11 @@
     return JSON.stringify(entries, null, 2);
   }
 
-  function copyButton(getText) {
+  function copyButton(getText, label = "Copy") {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "copy";
-    button.textContent = "Copy";
+    button.textContent = label;
     button.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(getText());
@@ -150,7 +150,7 @@
         button.textContent = "Copy failed";
       }
       setTimeout(() => {
-        button.textContent = "Copy";
+        button.textContent = label;
       }, 1500);
     });
     return button;
@@ -164,12 +164,9 @@
     const header = document.createElement("div");
     header.className = "blob-header";
     const label = document.createElement("span");
-    label.textContent = `data.json · ${ids.length} traveler${ids.length === 1 ? "" : "s"}: ${names}`;
+    label.textContent = `travelers.json · ${ids.length} traveler${ids.length === 1 ? "" : "s"}: ${names}`;
     const json = stageJson(stage);
-    header.append(
-      label,
-      copyButton(() => json),
-    );
+    header.append(label, copyButton(() => json, "Copy JSON"));
 
     const pre = document.createElement("pre");
     pre.textContent = json;
@@ -212,7 +209,9 @@
       const code = cmd.querySelector("code");
       cmd
         .querySelector("button.copy")
-        .replaceWith(copyButton(() => code.textContent));
+        .replaceWith(
+          copyButton(() => code.textContent.replace(/\s+/g, " ").trim()),
+        );
     }
   });
 })();

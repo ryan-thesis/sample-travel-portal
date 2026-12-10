@@ -33,23 +33,15 @@
             You start with one simple booking, then make the template handle
             more travelers stage by stage.
           </p>
+          <h2>Create the data file once</h2>
+          <p>From the root of your trovo checkout, create an empty file for the traveler data:</p>
+          <div class="cmd"><code>touch packages/api/browser-automation/authoring/sample-data/travelers.json</code><button type="button" class="copy">Copy</button></div>
+          <p>Open it in your editor and keep it open for the whole lab.</p>
           <h2>How each stage works</h2>
           <ol>
-            <li>Copy the stage's traveler data.</li>
-            <li>
-              Save it as <code>data.json</code> in the sample data folder. Each
-              stage replaces the file. From the root of your trovo checkout:
-              <div class="cmd">
-                <code
-                  >pbpaste &gt;
-                  packages/api/browser-automation/authoring/sample-data/data.json</code
-                ><button type="button" class="copy">Copy</button>
-              </div>
-            </li>
-            <li>
-              Run the stage's command. Every command says <code>data</code>, the
-              name of that file.
-            </li>
+            <li>Click <strong>Copy JSON</strong> on the stage's traveler data.</li>
+            <li>In <code>travelers.json</code>, replace everything with what you copied, and save.</li>
+            <li>Run the stage's command. Every command says <code>travelers</code>, the name of that file.</li>
           </ol>
           <p class="muted">
             You do not read or write template JSON in this lab. The tools write
@@ -101,7 +93,7 @@
             <code
               >./trovo template:record "<span class="site-url"
                 >https://ryan-thesis.github.io/sample-travel-portal/</span
-              >" data</code
+              >" travelers</code
             ><button type="button" class="copy">Copy</button>
           </div>
           <ul class="hints">
@@ -158,7 +150,7 @@
           </p>
           <div class="data-blob" data-stage="verify"></div>
           <div class="cmd">
-            <code>./trovo template:test data</code
+            <code>./trovo template:test travelers</code
             ><button type="button" class="copy">Copy</button>
           </div>
           <ul class="hints">
@@ -191,7 +183,7 @@
           </p>
           <div class="data-blob" data-stage="edit"></div>
           <div class="cmd">
-            <code>./trovo template:test data</code
+            <code>./trovo template:test travelers</code
             ><button type="button" class="copy">Copy</button>
           </div>
           <ul class="hints">
@@ -224,7 +216,7 @@
           </p>
           <div class="data-blob" data-stage="fork"></div>
           <div class="cmd">
-            <code>./trovo template:test data</code
+            <code>./trovo template:test travelers</code
             ><button type="button" class="copy">Copy</button>
           </div>
 
@@ -292,7 +284,7 @@
           </p>
           <div class="data-blob" data-stage="final"></div>
           <div class="cmd">
-            <code>./trovo template:test data</code
+            <code>./trovo template:test travelers</code
             ><button type="button" class="copy">Copy</button>
           </div>
           <ul class="hints">
