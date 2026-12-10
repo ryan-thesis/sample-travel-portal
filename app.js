@@ -185,15 +185,31 @@
     trip(form) {
       if (!requireTraveler(loadBooking())) return;
       bindForm(form);
+      const overlay = document.getElementById('searching-overlay');
+      const modal = document.getElementById('insurance-modal');
+      const continueBooking = (insurance) => {
+        const booking = updateBooking({ insurance });
+        modal.hidden = true;
+        go(isInternational(booking.destination) ? 'passport.html' : 'review.html');
+      };
+      document.getElementById('add-insurance').addEventListener('click', () => continueBooking(true));
+      document.getElementById('decline-insurance').addEventListener('click', () => continueBooking(false));
       onSubmit(form, () => {
-        const destination = form.elements.destination.value;
-        if (!isInternational(destination)) {
-          updateBooking(Object.fromEntries(PASSPORT_FIELDS.map((key) => [key, ''])));
+        if (!isInternational(form.elements.destination.value)) {
+          updateBooking(
+            Object.fromEntries([...PASSPORT_FIELDS, 'assistance'].map((key) => [key, ''])),
+          );
         }
         form.querySelector('button[type="submit"]').disabled = true;
-        document.getElementById('searching-overlay').hidden = false;
+        overlay.hidden = false;
         setTimeout(() => {
-          go(isInternational(destination) ? 'passport.html' : 'assistance.html');
+          overlay.hidden = true;
+          if (showsInsuranceOffer(loadBooking().loyaltyNumber)) {
+            modal.hidden = false;
+            document.getElementById('add-insurance').focus();
+          } else {
+            continueBooking(false);
+          }
         }, 2000);
       });
     },
@@ -202,7 +218,7 @@
       const booking = loadBooking();
       if (!requireTraveler(booking)) return;
       if (!isInternational(booking.destination)) {
-        window.location.replace('assistance.html');
+        window.location.replace('review.html');
         return;
       }
       bindForm(form);
@@ -210,24 +226,14 @@
     },
 
     assistance(form) {
-      if (!requireTraveler(loadBooking())) return;
+      const booking = loadBooking();
+      if (!requireTraveler(booking)) return;
+      if (!isInternational(booking.destination)) {
+        window.location.replace('review.html');
+        return;
+      }
       bindForm(form);
-      const modal = document.getElementById('insurance-modal');
-      const choose = (insurance) => {
-        updateBooking({ insurance });
-        modal.hidden = true;
-        go('review.html');
-      };
-      document.getElementById('add-insurance').addEventListener('click', () => choose(true));
-      document.getElementById('decline-insurance').addEventListener('click', () => choose(false));
-      onSubmit(form, () => {
-        if (showsInsuranceOffer(loadBooking().loyaltyNumber)) {
-          modal.hidden = false;
-          document.getElementById('add-insurance').focus();
-        } else {
-          choose(false);
-        }
-      });
+      onSubmit(form, () => go('review.html'));
     },
 
     review(form) {
@@ -248,12 +254,10 @@
           ['Passport number', booking.passportNumber],
           ['Passport expiration date', formatIsoDate(booking.passportExpiration)],
           ['Country of issue', booking.passportCountry],
+          ['Special assistance', booking.assistance],
         );
       }
-      rows.push(
-        ['Special assistance', booking.assistance],
-        ['Travel insurance', booking.insurance ? 'Yes' : 'No'],
-      );
+      rows.push(['Travel insurance', booking.insurance ? 'Yes' : 'No']);
       const list = document.getElementById('summary');
       for (const [label, value] of rows) {
         const term = document.createElement('dt');

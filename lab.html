@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Template Lab · Wanderly Travel</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="lab.js" defer></script>
+  </head>
+  <body data-page="lab">
+    <header class="site-header">
+      <a class="brand" href="index.html">Wanderly Travel</a>
+      <span class="header-tag">Template Lab</span>
+    </header>
+    <main class="lab">
+      <nav class="lab-toc" aria-label="Lab stages">
+        <a href="#before-you-start">Before you start</a>
+        <a href="#setup">0. Setup</a>
+        <a href="#record">1. Record</a>
+        <a href="#verify">2. Verify</a>
+        <a href="#edit">3. Edit</a>
+        <a href="#fork">4. Fork + Agent Answer</a>
+        <a href="#final">5. Final check</a>
+        <a href="#which-tool">Which tool when</a>
+        <a href="#stuck">If you get stuck</a>
+      </nav>
+
+      <div class="lab-content">
+        <section class="card lab-intro" id="before-you-start">
+          <h1>Browser Automation Template Lab</h1>
+          <p>
+            Build a template that books a trip on this site for any traveler.
+            You start with one simple booking, then make the template handle
+            more travelers stage by stage.
+          </p>
+          <h2>How each stage works</h2>
+          <ol>
+            <li>Copy the stage's traveler data.</li>
+            <li>
+              Save it as <code>data.json</code> in the sample data folder. Each
+              stage replaces the file. From the root of your trovo checkout:
+              <div class="cmd">
+                <code
+                  >pbpaste &gt;
+                  packages/api/browser-automation/authoring/sample-data/data.json</code
+                ><button type="button" class="copy">Copy</button>
+              </div>
+            </li>
+            <li>
+              Run the stage's command. Every command says <code>data</code>, the
+              name of that file.
+            </li>
+          </ol>
+          <p class="muted">
+            You do not read or write template JSON in this lab. The tools write
+            it. Your job is to know what the template must do.
+          </p>
+        </section>
+
+        <section class="card stage" id="setup">
+          <p class="stage-number">Stage 0</p>
+          <h2>Setup</h2>
+          <p class="goal">Start the local stack. Do this once per machine.</p>
+          <div class="cmd">
+            <code>aws sso login</code
+            ><button type="button" class="copy">Copy</button>
+          </div>
+          <div class="cmd">
+            <code>./trovo docker:on</code
+            ><button type="button" class="copy">Copy</button>
+          </div>
+          <div class="cmd">
+            <code>./trovo app:dev</code
+            ><button type="button" class="copy">Copy</button>
+          </div>
+          <div class="cmd">
+            <code>./trovo migrate</code
+            ><button type="button" class="copy">Copy</button>
+          </div>
+          <div class="cmd">
+            <code>./trovo sync_prompts</code
+            ><button type="button" class="copy">Copy</button>
+          </div>
+          <ul class="hints">
+            <li>
+              Both lab commands check the setup before a browser opens. If
+              something is missing, they print the command that fixes it.
+            </li>
+          </ul>
+        </section>
+
+        <section class="card stage" id="record">
+          <p class="stage-number">Stage 1</p>
+          <h2>Record</h2>
+          <p class="goal">
+            Book a trip for one traveler, from the start page to the
+            confirmation page. The recorder turns what you do into a template.
+          </p>
+          <div class="data-blob" data-stage="record"></div>
+          <div class="cmd">
+            <code
+              >./trovo template:record "<span class="site-url"
+                >https://ryan-thesis.github.io/sample-travel-portal/</span
+              >" data</code
+            ><button type="button" class="copy">Copy</button>
+          </div>
+          <ul class="hints">
+            <li>
+              A browser opens. Book the trip with the traveler's data, the same
+              way the automation should.
+            </li>
+            <li>
+              Go all the way to the confirmation page. The template only knows
+              what it saw.
+            </li>
+            <li>
+              The terminal is a note field. If the template must know something
+              that is not on the screen, type it and press Enter. The AI treats
+              notes as instructions.
+            </li>
+            <li>
+              When you are on the last page, choose Done. The AI then generates
+              the template, and it can ask you a few questions.
+            </li>
+          </ul>
+          <table class="keys">
+            <caption>
+              Terminal controls while you record
+            </caption>
+            <tr>
+              <th>Type text, then Enter</th>
+              <td>Add a note</td>
+            </tr>
+            <tr>
+              <th>↓, then Enter</th>
+              <td>Done: end the recording and generate the template</td>
+            </tr>
+            <tr>
+              <th>↓↓, then Enter</th>
+              <td>Agent Answer (stage 4)</td>
+            </tr>
+            <tr>
+              <th>Ctrl+C</th>
+              <td>Ask to discard the recording</td>
+            </tr>
+          </table>
+          <details class="answers" data-stage="record">
+            <summary>Check your answer</summary>
+          </details>
+        </section>
+
+        <section class="card stage" id="verify">
+          <p class="stage-number">Stage 2</p>
+          <h2>Verify</h2>
+          <p class="goal">
+            Run the template for more travelers, and confirm that each run ends
+            where it should.
+          </p>
+          <div class="data-blob" data-stage="verify"></div>
+          <div class="cmd">
+            <code>./trovo template:test data</code
+            ><button type="button" class="copy">Copy</button>
+          </div>
+          <ul class="hints">
+            <li>
+              The menu offers <strong>Build</strong> (fixes the template when a
+              step fails) and <strong>Audit</strong> (only reports). Use Build
+              here.
+            </li>
+            <li>
+              Turn on <strong>Watch in a browser window</strong> to see each
+              run.
+            </li>
+            <li>
+              After each run, the tool asks
+              <strong>"Is this the expected outcome?"</strong> Answer for this
+              traveler's data. A correct ending is not always a success.
+            </li>
+          </ul>
+          <details class="answers" data-stage="verify">
+            <summary>Check your answer</summary>
+          </details>
+        </section>
+
+        <section class="card stage" id="edit">
+          <p class="stage-number">Stage 3</p>
+          <h2>Edit</h2>
+          <p class="goal">
+            This traveler sees something your recording never saw. Change the
+            template so it handles it.
+          </p>
+          <div class="data-blob" data-stage="edit"></div>
+          <div class="cmd">
+            <code>./trovo template:test data</code
+            ><button type="button" class="copy">Copy</button>
+          </div>
+          <ul class="hints">
+            <li>
+              Use Build with Watch on. When a step fails, Build diagnoses it and
+              tries a fix.
+            </li>
+            <li>
+              You can also tell it what to do. Press <strong>Esc</strong> and
+              describe the change in plain words. Then the tool updates the
+              template.
+            </li>
+            <li>
+              Run stage 2 again afterwards. A fix for one traveler must not
+              break the others.
+            </li>
+          </ul>
+          <details class="answers" data-stage="edit">
+            <summary>Check your answer</summary>
+          </details>
+        </section>
+
+        <section class="card stage" id="fork">
+          <p class="stage-number">Stage 4</p>
+          <h2>Fork + Agent Answer</h2>
+          <p class="goal">
+            International travelers take a different path through the site.
+            Record that path as a fork, and let the agent answer the question on
+            it.
+          </p>
+          <div class="data-blob" data-stage="fork"></div>
+          <div class="cmd">
+            <code>./trovo template:test data</code
+            ><button type="button" class="copy">Copy</button>
+          </div>
+
+          <h3>Record a fork</h3>
+          <ul class="hints">
+            <li>
+              Use Build with Watch on. The template walks the steps it already
+              knows.
+            </li>
+            <li>
+              When the browser reaches a page the template has never seen, press
+              <strong>Esc</strong> and choose
+              <strong>Record a new fork from here</strong>. If the step fails
+              first, the same choice is offered at the prompt.
+            </li>
+            <li>
+              Pick the step the new path branches after, and give the fork a
+              short name.
+            </li>
+            <li>
+              Record only the new part, with the same terminal controls as stage
+              1.
+            </li>
+            <li>
+              At Done, say where the fork goes:
+              <strong>It rejoins the template</strong> (you are back on a page
+              the template already handles) or <strong>It ends here</strong>.
+            </li>
+            <li>Run the stage again to walk the new branch from the start.</li>
+          </ul>
+
+          <h3>Use Agent Answer</h3>
+          <p>
+            Some fields need judgment, not a value from the data. Agent Answer
+            adds a step that the AI answers on every run, from each traveler's
+            own data.
+          </p>
+          <ol class="hints">
+            <li>Stop on the field in the browser.</li>
+            <li>In the terminal, press <strong>↓↓</strong>, then Enter.</li>
+            <li>
+              Describe three things: which field it is, where the answer comes
+              from, and any rule the answer follows.
+            </li>
+            <li>
+              The agent may ask you a question. Then it shows its answer for
+              this traveler and its reasons.
+            </li>
+            <li>
+              Choose <strong>Accept</strong> to fill it in and keep recording,
+              <strong>Change</strong> to correct it, or <strong>Cancel</strong>.
+            </li>
+          </ol>
+          <details class="answers" data-stage="fork">
+            <summary>Check your answer</summary>
+          </details>
+        </section>
+
+        <section class="card stage" id="final">
+          <p class="stage-number">Stage 5</p>
+          <h2>Final check</h2>
+          <p class="goal">
+            Run every traveler against the same template, without changes, and
+            read the report.
+          </p>
+          <div class="data-blob" data-stage="final"></div>
+          <div class="cmd">
+            <code>./trovo template:test data</code
+            ><button type="button" class="copy">Copy</button>
+          </div>
+          <ul class="hints">
+            <li>
+              Choose <strong>Audit</strong>. It runs every traveler and never
+              edits the template.
+            </li>
+            <li>
+              At the end, the tool prints the path of a summary report. Open it.
+            </li>
+            <li>
+              Read <strong>passed on the first round</strong>. That number
+              measures the template. If a traveler fails, go back to Build for
+              that traveler.
+            </li>
+            <li>
+              Compare each extracted confirmation code with the answer key.
+            </li>
+          </ul>
+          <details class="answers" data-stage="final">
+            <summary>Check your answer</summary>
+          </details>
+        </section>
+
+        <section class="card" id="which-tool">
+          <h2>Which tool when</h2>
+          <table class="keys">
+            <tr>
+              <th>A small change or fix</th>
+              <td>The tester: Build, or Esc and plain words</td>
+            </tr>
+            <tr>
+              <th>A new path through the site</th>
+              <td>A fork, from the tester</td>
+            </tr>
+            <tr>
+              <th>A new template</th>
+              <td>The recorder</td>
+            </tr>
+            <tr>
+              <th>A large rearrangement</th>
+              <td>
+                Record again, or edit the JSON with Claude Code or Codex. It is
+                only JSON.
+              </td>
+            </tr>
+          </table>
+        </section>
+
+        <section class="card" id="stuck">
+          <h2>If you get stuck</h2>
+          <table class="keys">
+            <tr>
+              <th>An SSO or login error from chamber</th>
+              <td>Run <code>aws sso login</code> again.</td>
+            </tr>
+            <tr>
+              <th>The command stops at a setup check</th>
+              <td>Run the command it prints, then try again.</td>
+            </tr>
+            <tr>
+              <th>You pressed Ctrl+C by mistake</th>
+              <td>
+                Run the command again. The template keeps every fix made so far.
+              </td>
+            </tr>
+            <tr>
+              <th>The agent's question goes unanswered</th>
+              <td>
+                Check that the question names the data the answer comes from.
+              </td>
+            </tr>
+            <tr>
+              <th>Build stopped on a traveler</th>
+              <td>
+                Read the last diagnosis in the terminal. Press Esc and describe
+                the fix, or record a fork if the traveler went somewhere new.
+              </td>
+            </tr>
+          </table>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

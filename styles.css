@@ -245,3 +245,192 @@ button.secondary {
     transform: rotate(360deg);
   }
 }
+
+.header-tag {
+  margin-left: 0.75rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.95rem;
+}
+
+.lab-link {
+  display: inline-block;
+  margin-top: 1.25rem;
+  color: var(--brand);
+  font-size: 0.95rem;
+}
+
+.lab {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  gap: 2rem;
+  max-width: 64rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.lab-toc {
+  position: sticky;
+  top: 1rem;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.95rem;
+}
+
+.lab-toc a {
+  color: var(--ink);
+  text-decoration: none;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+}
+
+.lab-toc a:hover {
+  background: #fff;
+  color: var(--brand);
+}
+
+.lab-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.lab-content section {
+  scroll-margin-top: 1rem;
+}
+
+.lab-content h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.3rem;
+}
+
+.lab-content h3 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.05rem;
+}
+
+.stage-number {
+  margin: 0;
+  color: var(--brand);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.goal {
+  font-weight: 600;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.hints li {
+  margin: 0.3rem 0;
+}
+
+code,
+pre,
+.mono {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 0.88rem;
+}
+
+.cmd,
+.blob-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0.5rem 0;
+  padding: 0.5rem 0.75rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.cmd code {
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.blob-header {
+  margin-bottom: 0;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.data-blob pre {
+  margin: 0 0 0.75rem;
+  max-height: 16rem;
+  overflow: auto;
+  padding: 0.75rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 0;
+  border-radius: 0 0 6px 6px;
+}
+
+button.copy {
+  flex-shrink: 0;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.85rem;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+.keys {
+  width: 100%;
+  margin: 0.75rem 0;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+
+.keys caption {
+  text-align: left;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.keys th,
+.keys td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.4rem 0.6rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.keys th {
+  width: 40%;
+  font-weight: 600;
+}
+
+details.answers {
+  margin-top: 1rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px dashed var(--line);
+  border-radius: 6px;
+}
+
+details.answers summary {
+  cursor: pointer;
+  color: var(--muted);
+}
+
+details.answers .keys th {
+  width: auto;
+}
+
+@media (max-width: 760px) {
+  .lab {
+    grid-template-columns: 1fr;
+  }
+
+  .lab-toc {
+    position: static;
+  }
+}
