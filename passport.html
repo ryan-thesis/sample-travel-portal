@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Passport · Wanderly Travel</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-page="passport">
+  <header class="site-header">
+    <a class="brand" href="index.html">Wanderly Travel</a>
+  </header>
+  <main class="page">
+    <p class="step">Step 4 of 6</p>
+    <form class="card" novalidate>
+      <h1>Passport</h1>
+      <p class="lead">International trips need passport details.</p>
+      <div class="field">
+        <label for="passport-number">Passport number</label>
+        <input type="text" id="passport-number" name="passportNumber" required>
+        <p class="field-error" hidden></p>
+      </div>
+      <div class="field">
+        <label for="passport-expiration">Passport expiration date</label>
+        <input type="date" id="passport-expiration" name="passportExpiration" required>
+        <p class="field-error" hidden></p>
+      </div>
+      <div class="field">
+        <label for="passport-country">Country of issue</label>
+        <select id="passport-country" name="passportCountry" required>
+          <option value="">Select a country</option>
+          <option value="United States">United States</option>
+          <option value="Canada">Canada</option>
+          <option value="Mexico">Mexico</option>
+          <option value="Other">Other</option>
+        </select>
+        <p class="field-error" hidden></p>
+      </div>
+      <div class="actions">
+        <button type="submit" class="primary">Next</button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

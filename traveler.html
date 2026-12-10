@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Traveler · Wanderly Travel</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-page="traveler">
+  <header class="site-header">
+    <a class="brand" href="index.html">Wanderly Travel</a>
+  </header>
+  <main class="page">
+    <p class="step">Step 2 of 6</p>
+    <form class="card" novalidate>
+      <h1>Traveler</h1>
+      <div class="field">
+        <label for="first-name">First name</label>
+        <input type="text" id="first-name" name="firstName" autocomplete="given-name" required>
+        <p class="field-error" hidden></p>
+      </div>
+      <div class="field">
+        <label for="last-name">Last name</label>
+        <input type="text" id="last-name" name="lastName" autocomplete="family-name" required>
+        <p class="field-error" hidden></p>
+      </div>
+      <div class="field">
+        <label for="date-of-birth">Date of birth</label>
+        <input type="text" id="date-of-birth" name="dateOfBirth" placeholder="MM/DD/YYYY" inputmode="numeric" required>
+        <p class="field-error" hidden></p>
+      </div>
+      <div class="field">
+        <label for="phone-number">Phone number <span class="optional">(optional)</span></label>
+        <input type="text" id="phone-number" name="phoneNumber" autocomplete="tel">
+        <p class="field-error" hidden></p>
+      </div>
+      <div class="actions">
+        <button type="submit" class="primary">Next</button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>
